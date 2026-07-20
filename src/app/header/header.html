@@ -1,0 +1,15 @@
+<mat-toolbar class="main-header">
+  <button matButton>
+    <mat-icon aria-hidden="false" aria-label="Home" fontIcon="store"></mat-icon>
+  </button>
+  <span class="main-title">PRIMO PROGETTO</span>
+
+  <span class="spacer"></span>
+
+  <button matButton>Prodotti</button>
+  <button matButton>
+    <mat-icon [matBadge]="cartService.totalItems()" [matBadgeHidden]="cartService.totalItems() === 0"
+      matBadgeDescription="Numero di prodotti nel carello" aria-hidden="false" aria-label="Cart"
+      fontIcon="shopping_cart"></mat-icon>
+  </button>
+</mat-toolbar>

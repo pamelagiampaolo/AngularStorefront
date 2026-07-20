@@ -1,0 +1,24 @@
+<mat-card class="product-card">
+  <mat-card-header>
+    <mat-card-title>{{ product().name }}</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    @if (product().originalPrice) {
+      <span class="on-sale">In sconto</span>
+
+      <p class="price-row">
+        <span class="current-price">{{ product().price }}</span>
+        <span class="original-price">{{ product().originalPrice }}</span>
+      </p>
+    } @else {
+      <p class="current-price">{{ product().price }}</p>
+    }
+
+    <p class="description">{{ product().description }}</p>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button matButton (click)="onAddToCart()">{{ addToCartButton() }}</button>
+  </mat-card-actions>
+</mat-card>
