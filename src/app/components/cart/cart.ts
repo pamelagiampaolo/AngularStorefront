@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { CartService } from '../cart-service';
+import { CartService } from '../../services/cart-service';
 
 /** Visualizza gli elementi del carrello e il riepilogo provvisorio dell'ordine. */
 @Component({

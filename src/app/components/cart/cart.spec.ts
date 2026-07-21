@@ -3,8 +3,8 @@ import { registerLocaleData } from '@angular/common';
 import localeIt from '@angular/common/locales/it';
 import { provideRouter } from '@angular/router';
 import { Cart } from './cart';
-import { CartService } from '../cart-service';
-import { Product } from '../../products/product';
+import { CartService } from '../../services/cart-service';
+import { Product } from '../../product';
 
 registerLocaleData(localeIt);
 

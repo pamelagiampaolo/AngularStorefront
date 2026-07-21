@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
 import { CartService } from './cart-service';
-import { Product } from '../products/product';
+import { Product } from '../product';
 
 describe('CartService', () => {
   let service: CartService;

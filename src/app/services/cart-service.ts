@@ -1,6 +1,6 @@
 import { Injectable, signal, computed } from '@angular/core';
-import { Product } from '../products/product';
-import { CartItem } from './cart-item';
+import { Product } from '../product';
+import { CartItem } from '../cart-item';
 
 /** Gestisce lo stato e le operazioni del carrello. */
 @Injectable({

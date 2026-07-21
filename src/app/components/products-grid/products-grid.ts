@@ -1,11 +1,11 @@
 import { Component, computed, signal, inject } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
 import { MatIcon } from '@angular/material/icon';
-import { Product } from '../product';
+import { Product } from '../../product';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { CartService } from './../../cart/cart-service';
+import { CartService } from '../../services/cart-service';
 
 /** Mostra il catalogo dei prodotti e ne gestisce ricerca e aggiunta al carrello. */
 @Component({

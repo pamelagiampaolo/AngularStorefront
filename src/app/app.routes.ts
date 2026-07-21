@@ -5,12 +5,12 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./products/products-grid/products-grid').then((module) => module.ProductsGrid),
+      import('./components/products-grid/products-grid').then((module) => module.ProductsGrid),
     title: 'Prodotti | Marketplace',
   },
   {
     path: 'cart',
-    loadComponent: () => import('./cart/cart/cart').then((module) => module.Cart),
+    loadComponent: () => import('./components/cart/cart').then((module) => module.Cart),
     title: 'Carrello | Marketplace',
   },
   {

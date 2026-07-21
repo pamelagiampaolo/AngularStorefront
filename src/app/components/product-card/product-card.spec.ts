@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProductCard } from './product-card';
-import { Product } from '../product';
+import { Product } from '../../product';
 
 describe('ProductCard', () => {
   let component: ProductCard;

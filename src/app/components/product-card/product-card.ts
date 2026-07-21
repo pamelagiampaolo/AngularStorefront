@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-import { Product } from '../product';
+import { Product } from '../../product';
 
 /** Mostra i dettagli di un prodotto e consente di richiederne l'aggiunta al carrello. */
 @Component({

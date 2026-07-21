@@ -1,4 +1,4 @@
-import { Product } from "../products/product";
+import { Product } from './product';
 
 /** Rappresenta un prodotto e la relativa quantità presenti nel carrello. */
 export interface CartItem {
