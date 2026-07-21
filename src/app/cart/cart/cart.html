@@ -1,0 +1,116 @@
+<section class="cart-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Il tuo ordine</p>
+      <h1>Carrello</h1>
+    </div>
+    <a matButton routerLink="/">
+      <mat-icon>arrow_back</mat-icon>
+      Continua gli acquisti
+    </a>
+  </header>
+
+  @if (cartService.items().length > 0) {
+    <div class="cart-layout">
+      <div class="items" aria-label="Prodotti nel carrello">
+        @for (item of cartService.items(); track item.product.id) {
+          <mat-card class="cart-item">
+            <mat-card-content>
+              <div class="item-details">
+                <span class="product-code">Codice prodotto: {{ item.product.id }}</span>
+                <h2>{{ item.product.name }}</h2>
+                <p>{{ item.product.description }}</p>
+
+                <div class="prices">
+                  <strong>{{
+                    item.product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'it'
+                  }}</strong>
+                  @if (item.product.originalPrice) {
+                    <span class="original-price">
+                      {{ item.product.originalPrice | currency: 'EUR' : 'symbol' : '1.2-2' : 'it' }}
+                    </span>
+                  }
+                </div>
+              </div>
+
+              <div class="item-actions">
+                <span class="quantity-label">Quantità</span>
+                <div class="quantity-controls">
+                  <button
+                    matIconButton
+                    type="button"
+                    aria-label="Riduci quantità"
+                    [disabled]="item.quantity === 1"
+                    (click)="decreaseQuantity(item.product.id)"
+                  >
+                    <mat-icon>remove</mat-icon>
+                  </button>
+                  <output [attr.aria-label]="'Quantità: ' + item.quantity">{{
+                    item.quantity
+                  }}</output>
+                  <button
+                    matIconButton
+                    type="button"
+                    aria-label="Aumenta quantità"
+                    (click)="increaseQuantity(item.product.id)"
+                  >
+                    <mat-icon>add</mat-icon>
+                  </button>
+                </div>
+
+                <strong class="line-total">
+                  {{
+                    item.product.price * item.quantity | currency: 'EUR' : 'symbol' : '1.2-2' : 'it'
+                  }}
+                </strong>
+                <button
+                  matButton
+                  type="button"
+                  class="remove-button"
+                  (click)="removeProduct(item.product.id)"
+                >
+                  <mat-icon>delete</mat-icon>
+                  Elimina
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+
+      <mat-card class="summary">
+        <mat-card-header>
+          <mat-card-title>Riepilogo ordine</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <dl>
+            <div>
+              <dt>Prodotti diversi</dt>
+              <dd>{{ cartService.items().length }}</dd>
+            </div>
+            <div>
+              <dt>Articoli totali</dt>
+              <dd>{{ cartService.totalItems() }}</dd>
+            </div>
+            <div class="summary-total">
+              <dt>Totale provvisorio</dt>
+              <dd>
+                {{ cartService.provisionalTotal() | currency: 'EUR' : 'symbol' : '1.2-2' : 'it' }}
+              </dd>
+            </div>
+          </dl>
+          <p class="summary-note">
+            Spese di spedizione ed eventuali sconti saranno calcolati al checkout.
+          </p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  } @else {
+    <mat-card class="empty-cart">
+      <mat-icon>shopping_cart</mat-icon>
+      <h2>Il carrello è vuoto</h2>
+      <p>Aggiungi un prodotto dal catalogo per visualizzarlo qui.</p>
+      <a matButton="filled" routerLink="/">Vai ai prodotti</a>
+    </mat-card>
+  }
+</section>
