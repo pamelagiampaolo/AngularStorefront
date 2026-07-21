@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Header } from './header';
 
@@ -9,6 +10,7 @@ describe('Header', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Header],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Header);
@@ -18,5 +20,16 @@ describe('Header', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should display the store icon in a disabled home button', () => {
+    const homeButton = fixture.nativeElement.querySelector('.store-button');
+    const storeIcon = homeButton?.querySelector('.button-icon');
+
+    expect(homeButton).toBeTruthy();
+    expect(homeButton.disabled).toBe(true);
+    expect(storeIcon).toBeTruthy();
+    expect(storeIcon.closest('a')).toBeNull();
+    expect(fixture.nativeElement.querySelector('a[href="/"]')).toBeNull();
   });
 });
