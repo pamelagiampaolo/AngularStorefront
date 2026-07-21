@@ -1,0 +1,163 @@
+.cart-page {
+  display: grid;
+  gap: 24px;
+}
+
+.page-header,
+.cart-layout,
+.cart-item mat-card-content,
+.quantity-controls,
+.prices,
+.summary dl > div {
+  display: flex;
+}
+
+.page-header {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page-header h1,
+.item-details h2 {
+  margin: 0;
+}
+
+.eyebrow,
+.product-code,
+.quantity-label,
+.summary-note {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.cart-layout {
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.items {
+  display: grid;
+  flex: 1;
+  gap: 16px;
+}
+
+.cart-item mat-card-content {
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+}
+
+.item-details {
+  max-width: 680px;
+}
+
+.product-code,
+.quantity-label {
+  font-size: 0.8rem;
+}
+
+.item-details p {
+  margin: 8px 0 16px;
+}
+
+.prices {
+  align-items: baseline;
+  gap: 8px;
+}
+
+.original-price {
+  color: var(--mat-sys-on-surface-variant);
+  text-decoration: line-through;
+}
+
+.item-actions {
+  display: grid;
+  justify-items: center;
+  min-width: 160px;
+}
+
+.quantity-controls {
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-controls output {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 600;
+}
+
+.line-total {
+  margin: 12px 0 4px;
+  font-size: 1.1rem;
+}
+
+.remove-button {
+  color: var(--mat-sys-error);
+}
+
+.summary {
+  position: sticky;
+  top: 24px;
+  width: min(100%, 340px);
+}
+
+.summary dl > div {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.summary-total {
+  margin-top: 8px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  font-size: 1.1rem;
+}
+
+.summary-note {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}
+
+.empty-cart {
+  align-items: center;
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.empty-cart > mat-icon {
+  width: 64px;
+  height: 64px;
+  font-size: 64px;
+  color: var(--mat-sys-outline);
+}
+
+.empty-cart h2 {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .cart-layout,
+  .cart-item mat-card-content {
+    flex-direction: column;
+  }
+
+  .item-actions,
+  .summary {
+    width: 100%;
+  }
+
+  .summary {
+    position: static;
+  }
+}
