@@ -1,15 +1,29 @@
 <mat-toolbar class="main-header">
-  <button matButton>
-    <mat-icon aria-hidden="false" aria-label="Home" fontIcon="store"></mat-icon>
+  <button
+    matButton
+    class="store-button"
+    type="button"
+    disabled
+    aria-label="Home non ancora disponibile"
+  >
+    <span class="material-icons button-icon" aria-hidden="true">store</span>
   </button>
-  <span class="main-title">PRIMO PROGETTO</span>
+  <span class="main-title">MARKETPLACE</span>
 
-  <span class="spacer"></span>
-
-  <button matButton>Prodotti</button>
-  <button matButton>
-    <mat-icon [matBadge]="cartService.totalItems()" [matBadgeHidden]="cartService.totalItems() === 0"
-      matBadgeDescription="Numero di prodotti nel carello" aria-hidden="false" aria-label="Cart"
-      fontIcon="shopping_cart"></mat-icon>
-  </button>
+  <a
+    matButton
+    class="cart-button"
+    routerLink="/cart"
+    routerLinkActive="active-link"
+    aria-label="Visualizza il carrello"
+  >
+    <span
+      class="material-icons button-icon"
+      [matBadge]="cartService.totalItems()"
+      [matBadgeHidden]="cartService.totalItems() === 0"
+      matBadgeDescription="Numero di prodotti nel carrello"
+      aria-hidden="true"
+      >shopping_cart</span
+    >
+  </a>
 </mat-toolbar>
