@@ -6,12 +6,12 @@ export const routes: Routes = [
     path: '',
     loadComponent: () =>
       import('./products/products-grid/products-grid').then((module) => module.ProductsGrid),
-    title: 'Prodotti | Primo Progetto',
+    title: 'Prodotti | Marketplace',
   },
   {
     path: 'cart',
     loadComponent: () => import('./cart/cart/cart').then((module) => module.Cart),
-    title: 'Carrello | Primo Progetto',
+    title: 'Carrello | Marketplace',
   },
   {
     path: '**',
