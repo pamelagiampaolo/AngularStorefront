@@ -92,11 +92,6 @@
   font-weight: 600;
 }
 
-.line-total {
-  margin: 12px 0 4px;
-  font-size: 1.1rem;
-}
-
 .remove-button {
   color: var(--mat-sys-error);
 }
@@ -116,6 +111,10 @@
 .summary dd {
   margin: 0;
   font-weight: 600;
+}
+
+.summary dl > .summary-item {
+  padding: 2px 0;
 }
 
 .summary-total {

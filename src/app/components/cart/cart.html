@@ -17,17 +17,15 @@
           <mat-card class="cart-item">
             <mat-card-content>
               <div class="item-details">
-                <span class="product-code">Codice prodotto: {{ item.product.id }}</span>
                 <h2>{{ item.product.name }}</h2>
+                <span class="product-code">Codice prodotto: {{ item.product.id }}</span>
                 <p>{{ item.product.description }}</p>
 
                 <div class="prices">
-                  <strong>{{
-                    item.product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'it'
-                  }}</strong>
+                  <strong> {{item.product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'it'}}
+                  </strong>
                   @if (item.product.originalPrice) {
-                    <span class="original-price">
-                      {{ item.product.originalPrice | currency: 'EUR' : 'symbol' : '1.2-2' : 'it' }}
+                    <span class="original-price"> {{ item.product.originalPrice | currency: 'EUR' : 'symbol' : '1.2-2' : 'it' }}
                     </span>
                   }
                 </div>
@@ -57,12 +55,6 @@
                     <mat-icon>add</mat-icon>
                   </button>
                 </div>
-
-                <strong class="line-total">
-                  {{
-                    item.product.price * item.quantity | currency: 'EUR' : 'symbol' : '1.2-2' : 'it'
-                  }}
-                </strong>
                 <button
                   matButton
                   type="button"
@@ -84,10 +76,12 @@
         </mat-card-header>
         <mat-card-content>
           <dl>
-            <div>
-              <dt>Prodotti diversi</dt>
-              <dd>{{ cartService.items().length }}</dd>
-            </div>
+            @for (item of cartService.items(); track item.product.id) {
+              <div class="summary-item">
+                <dt> {{ item.product.name }} </dt>
+                <dt> {{ item.quantity }} </dt>
+              </div>
+            }
             <div>
               <dt>Articoli totali</dt>
               <dd>{{ cartService.totalItems() }}</dd>
