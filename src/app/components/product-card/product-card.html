@@ -1,7 +1,6 @@
 <mat-card class="product-card">
   <mat-card-header>
     <mat-card-title>{{ product().name }}</mat-card-title>
-    <mat-card-subtitle>Codice prodotto: {{ product().id }}</mat-card-subtitle>
   </mat-card-header>
 
   <mat-card-content>
@@ -19,7 +18,7 @@
     <p>{{ product().description }}</p>
   </mat-card-content>
 
-  <mat-card-actions align="end">
+  <mat-card-actions>
     <button matButton type="button" (click)="onAddToCart()">Aggiungi al carrello</button>
   </mat-card-actions>
 </mat-card>
