@@ -5,6 +5,9 @@
   </mat-form-field>
 
   <p class="serarch-preview">Risultati per: {{ searchTerm() }}</p>
+  @if (debouncedSearchTerm.isLoading()) {
+    <p class="search-status" role="status">Aggiornamento risultati...</p>
+  }
   <p>Prodotti totali: {{ filteredProducts().length }}</p>
 
   <div class="products-grid">
@@ -13,7 +16,7 @@
     } @empty {
       <div class="no-products">
         <mat-icon>inventory_2</mat-icon>
-        <h3>Nessun prodotto corrispondente alla ricerca: "{{ searchTerm() }}"</h3>
+        <h3>Nessun prodotto corrispondente alla ricerca: "{{ debouncedSearchTerm.value() }}"</h3>
         <p>Controlla più tardi per nuovi prodotti!</p>
       </div>
     }

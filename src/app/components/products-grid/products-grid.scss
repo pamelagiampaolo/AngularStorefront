@@ -13,6 +13,11 @@
   color: var(--mat-sys-on-surface-variant);
 }
 
+.search-status {
+  margin: 0;
+  color: var(--mat-sys-primary);
+}
+
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
