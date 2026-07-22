@@ -1,22 +1,20 @@
 <div class="products-container">
   <mat-form-field appearance="outline" class="search-fiels">
     <mat-label>Ricerca</mat-label>
-    <input matInput [(ngModel)]="searchTerm" placeholder="Cerca prodotto"/>
+    <input matInput [(ngModel)]="searchTerm" placeholder="Cerca prodotto" />
   </mat-form-field>
-
 
   <p class="serarch-preview">Risultati per: {{ searchTerm() }}</p>
   <p>Prodotti totali: {{ filteredProducts().length }}</p>
+
   <div class="products-grid">
-    @for (product_ of filteredProducts(); track product_.id) {
-      <app-product-card [product]="product_"
-      (addToCart)="onAddToCart($event)"></app-product-card>
+    @for (product of filteredProducts(); track product.id) {
+      <app-product-card [product]="product" (addToCart)="onAddToCart($event)"></app-product-card>
     } @empty {
       <div class="no-products">
         <mat-icon>inventory_2</mat-icon>
         <h3>Nessun prodotto corrispondente alla ricerca: "{{ searchTerm() }}"</h3>
-        <p>controlla più tardi per nuovi prodotti!</p>
-
+        <p>Controlla più tardi per nuovi prodotti!</p>
       </div>
     }
   </div>
