@@ -1,9 +1,6 @@
 <mat-card class="product-card">
   <mat-card-header>
     <mat-card-title>{{ product().name }}</mat-card-title>
-    @if (showProductCode) {
-      <mat-card-subtitle class="product-code">Codice prodotto: {{ product().id }}</mat-card-subtitle>
-    }
   </mat-card-header>
 
   <mat-card-content>
@@ -29,8 +26,6 @@
   </mat-card-content>
 
   <mat-card-actions>
-    @if (showAddButton) {
-      <button matButton type="button" (click)="onAddToCart()">Aggiungi al carrello</button>
-    }
+    <button matButton type="button" (click)="onAddToCart()">Aggiungi al carrello</button>
   </mat-card-actions>
 </mat-card>
