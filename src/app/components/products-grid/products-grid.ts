@@ -1,4 +1,4 @@
-import { Component, computed, signal, inject } from '@angular/core';
+import { Component, computed, debounced, signal, inject } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
 import { MatIcon } from '@angular/material/icon';
 import { Product } from '../../product';
@@ -17,6 +17,9 @@ import { CartService } from '../../services/cart-service';
 export class ProductsGrid {
   /** Testo usato per filtrare i prodotti visualizzati. */
   protected readonly searchTerm = signal('');
+
+  /** Testo di ricerca aggiornato dopo una breve pausa nella digitazione. */
+  protected readonly debouncedSearchTerm = debounced(this.searchTerm, 300);
 
   /** Prodotti disponibili nel catalogo. */
   protected readonly products = signal<Product[]>([
@@ -86,7 +89,7 @@ export class ProductsGrid {
 
   /** Prodotti che corrispondono al testo di ricerca corrente. */
   protected readonly filteredProducts = computed(() => {
-    const term = this.searchTerm().toLocaleLowerCase().trim();
+    const term = this.debouncedSearchTerm.value().toLocaleLowerCase().trim();
     if (!term) {
       return this.products();
     }
