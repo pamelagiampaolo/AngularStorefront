@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { Product } from '../../product';
@@ -15,14 +15,8 @@ import { Product } from '../../product';
 })
 export class ProductCard {
   public readonly product = input.required<Product>();
-  public readonly showProductCode = input<boolean>({
-    required: false,
-    defaultValue: false,
-  });
-  public readonly showAddButton = input<boolean>({
-    required: false,
-    defaultValue: true,
-  });
+  @Input() public showProductCode = false;
+  @Input() public showAddButton = true;
   public readonly addToCart = output<Product>();
 
   protected onAddToCart(): void {

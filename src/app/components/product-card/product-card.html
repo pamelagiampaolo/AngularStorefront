@@ -17,13 +17,13 @@
 
     <p>{{ product().description }}</p>
 
-    @if (showProductCode()) {
+    @if (showProductCode) {
       <p class="product-code">Codice prodotto: {{ product().id }}</p>
     }
   </mat-card-content>
 
   <mat-card-actions>
-    @if (showAddButton()) {
+    @if (showAddButton) {
       <button matButton type="button" (click)="onAddToCart()">Aggiungi al carrello</button>
     }
     <ng-content></ng-content>
