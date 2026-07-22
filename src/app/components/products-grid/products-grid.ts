@@ -18,7 +18,7 @@ export class ProductsGrid {
   /** Testo usato per filtrare i prodotti visualizzati. */
   protected readonly searchTerm = signal('');
 
-  /** Testo di ricerca aggiornato dopo una breve pausa nella digitazione. */
+  /** (SPERIMENTALE)Testo di ricerca aggiornato dopo una breve pausa nella digitazione. */
   protected readonly debouncedSearchTerm = debounced(this.searchTerm, 300);
 
   /** Prodotti disponibili nel catalogo. */

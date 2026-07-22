@@ -1,6 +1,9 @@
 <mat-card class="product-card">
   <mat-card-header>
     <mat-card-title>{{ product().name }}</mat-card-title>
+    @if (showProductCode) {
+      <mat-card-subtitle class="product-code">Codice prodotto: {{ product().id }}</mat-card-subtitle>
+    }
   </mat-card-header>
 
   <mat-card-content>
@@ -15,17 +18,19 @@
       }
     </div>
 
-    <p>{{ product().description }}</p>
-
-    @if (showProductCode) {
-      <p class="product-code">Codice prodotto: {{ product().id }}</p>
-    }
+    <div class="content-row">
+      <div class="product-info">
+        <p>{{ product().description }}</p>
+      </div>
+      <div class="actions-slot">
+        <ng-content></ng-content>
+      </div>
+    </div>
   </mat-card-content>
 
   <mat-card-actions>
     @if (showAddButton) {
       <button matButton type="button" (click)="onAddToCart()">Aggiungi al carrello</button>
     }
-    <ng-content></ng-content>
   </mat-card-actions>
 </mat-card>

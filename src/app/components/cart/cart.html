@@ -14,47 +14,59 @@
     <div class="cart-layout">
       <div class="items" aria-label="Prodotti nel carrello">
         @for (item of cartService.items(); track item.product.id) {
-          <app-product-card
-            class="cart-item"
-            [product]="item.product"
-            [showProductCode]="true"
-            [showAddButton]="false"
-          >
-            <div class="item-actions">
-              <span class="quantity-label">Quantità</span>
-              <div class="quantity-controls">
+          <mat-card class="cart-item">
+            <mat-card-content>
+              <div class="item-details">
+                <h2>{{ item.product.name }}</h2>
+                <span class="product-code">Codice prodotto: {{ item.product.id }}</span>
+                <p>{{ item.product.description }}</p>
+
+                <div class="prices">
+                  <strong> {{item.product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'it'}}
+                  </strong>
+                  @if (item.product.originalPrice) {
+                    <span class="original-price"> {{ item.product.originalPrice | currency: 'EUR' : 'symbol' : '1.2-2' : 'it' }}
+                    </span>
+                  }
+                </div>
+              </div>
+
+              <div class="item-actions">
+                <span class="quantity-label">Quantità</span>
+                <div class="quantity-controls">
+                  <button
+                    matIconButton
+                    type="button"
+                    aria-label="Riduci quantità"
+                    [disabled]="item.quantity === 1"
+                    (click)="decreaseQuantity(item.product.id)"
+                  >
+                    <mat-icon>remove</mat-icon>
+                  </button>
+                  <output [attr.aria-label]="'Quantità: ' + item.quantity">{{
+                    item.quantity
+                  }}</output>
+                  <button
+                    matIconButton
+                    type="button"
+                    aria-label="Aumenta quantità"
+                    (click)="increaseQuantity(item.product.id)"
+                  >
+                    <mat-icon>add</mat-icon>
+                  </button>
+                </div>
                 <button
-                  matIconButton
+                  matButton
                   type="button"
-                  aria-label="Riduci quantità"
-                  [disabled]="item.quantity === 1"
-                  (click)="decreaseQuantity(item.product.id)"
+                  class="remove-button"
+                  (click)="removeProduct(item.product.id)"
                 >
-                  <mat-icon>remove</mat-icon>
-                </button>
-                <output [attr.aria-label]="'Quantità: ' + item.quantity">{{
-                  item.quantity
-                }}</output>
-                <button
-                  matIconButton
-                  type="button"
-                  aria-label="Aumenta quantità"
-                  (click)="increaseQuantity(item.product.id)"
-                >
-                  <mat-icon>add</mat-icon>
+                  <mat-icon>delete</mat-icon>
+                  Elimina
                 </button>
               </div>
-              <button
-                matButton
-                type="button"
-                class="remove-button"
-                (click)="removeProduct(item.product.id)"
-              >
-                <mat-icon>delete</mat-icon>
-                Elimina
-              </button>
-            </div>
-          </app-product-card>
+            </mat-card-content>
+          </mat-card>
         }
       </div>
 
