@@ -15,6 +15,14 @@ import { Product } from '../../product';
 })
 export class ProductCard {
   public readonly product = input.required<Product>();
+  public readonly showProductCode = input<boolean>({
+    required: false,
+    defaultValue: false,
+  });
+  public readonly showAddButton = input<boolean>({
+    required: false,
+    defaultValue: true,
+  });
   public readonly addToCart = output<Product>();
 
   protected onAddToCart(): void {

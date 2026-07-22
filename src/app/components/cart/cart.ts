@@ -5,11 +5,12 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart-service';
+import { ProductCard } from '../product-card/product-card';
 
 /** Visualizza gli elementi del carrello e il riepilogo provvisorio dell'ordine. */
 @Component({
   selector: 'app-cart',
-  imports: [CurrencyPipe, MatButtonModule, MatCardModule, MatIconModule, RouterLink],
+  imports: [CurrencyPipe, MatButtonModule, MatCardModule, MatIconModule, RouterLink, ProductCard],
   templateUrl: './cart.html',
   styleUrl: './cart.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
