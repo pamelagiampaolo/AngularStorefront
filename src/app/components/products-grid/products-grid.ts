@@ -104,7 +104,7 @@ export class ProductsGrid {
    *
    * @param product Prodotto selezionato nella griglia.
    */
-  protected onAddToCart(product: Product) {
+  protected addToCart(product: Product) {
     this.cartService.addToCart(product);
   }
 }
