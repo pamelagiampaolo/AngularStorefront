@@ -2,68 +2,74 @@
   display: block;
   height: 100%;
 }
+
 .product-card {
   display: flex;
   flex-direction: column;
   height: 100%;
-}
-mat-card-content {
-  flex: 1;
-}
-.product-card__sale-badge {
-  display: inline-block;
-  margin: 12px 0;
-  padding: 4px 8px;
-  border-radius: 999px;
-  color: var(--mat-sys-on-primary);
-  background: var(--mat-sys-primary);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-.product-card__price {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 12px 0;
-}
-.product-card__price strong {
-  color: var(--mat-sys-primary);
-}
-.product-code {
-  margin: 6px 0 0;
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--mat-sys-on-surface-variant);
-}
-.product-card__content {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 20px;
-}
-.product-card__info {
-  flex: 1 1 0;
-  min-width: 0;
-}
-.product-card__info p {
-  margin: 0;
-}
-.product-card__actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: flex-start;
-  gap: 16px;
-  width: min-content;
-}
-.product-card__actions > * {
-  width: 100%;
-}
-.product-card__price del,
-mat-card-content p {
-  color: var(--mat-sys-on-surface-variant);
-}
-mat-card-content p {
-  margin-bottom: 0;
+
+  mat-card-content {
+    flex: 1;
+
+    p {
+      margin-bottom: 0;
+      color: var(--mat-sys-on-surface-variant);
+    }
+  }
+
+  &__sale-badge {
+    display: inline-block;
+    margin: 12px 0;
+    padding: 4px 8px;
+    border-radius: 999px;
+    color: var(--mat-sys-on-primary);
+    background: var(--mat-sys-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 12px 0;
+
+    strong {
+      color: var(--mat-sys-primary);
+    }
+
+    del {
+      color: var(--mat-sys-on-surface-variant);
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  &__info {
+    flex: 1 1 0;
+    min-width: 0;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 16px;
+    width: min-content;
+
+    > * {
+      width: 100%;
+    }
+  }
 }
