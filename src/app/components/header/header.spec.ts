@@ -23,8 +23,8 @@ describe('Header', () => {
   });
 
   it('should display the store icon in a disabled home button', () => {
-    const homeButton = fixture.nativeElement.querySelector('.store-button');
-    const storeIcon = homeButton?.querySelector('.button-icon');
+    const homeButton = fixture.nativeElement.querySelector('.site-header__button--store');
+    const storeIcon = homeButton?.querySelector('.site-header__icon');
 
     expect(homeButton).toBeTruthy();
     expect(homeButton.disabled).toBe(true);

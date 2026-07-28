@@ -1,7 +1,7 @@
-<section class="cart-page">
-  <header class="page-header">
+<section class="cart">
+  <header class="cart__header">
     <div>
-      <p class="eyebrow">Il tuo ordine</p>
+      <p class="cart__eyebrow">Il tuo ordine</p>
       <h1>Carrello</h1>
     </div>
     <a matButton routerLink="/">
@@ -11,29 +11,29 @@
   </header>
 
   @if (cartService.items().length > 0) {
-    <div class="cart-layout">
-      <div class="items" aria-label="Prodotti nel carrello">
+    <div class="cart__layout">
+      <div class="cart__items" aria-label="Prodotti nel carrello">
         @for (item of cartService.items(); track item.product.id) {
-          <mat-card class="cart-item">
+          <mat-card class="cart__item">
             <mat-card-content>
-              <div class="item-details">
+              <div class="cart__item-details">
                 <h2>{{ item.product.name }}</h2>
-                <span class="product-code">Codice prodotto: {{ item.product.id }}</span>
+                <span class="cart__product-code">Codice prodotto: {{ item.product.id }}</span>
                 <p>{{ item.product.description }}</p>
 
-                <div class="prices">
+                <div class="cart__prices">
                   <strong> {{item.product.price | currency: 'EUR' : 'symbol' : '1.2-2' : 'it'}}
                   </strong>
                   @if (item.product.originalPrice) {
-                    <span class="original-price"> {{ item.product.originalPrice | currency: 'EUR' : 'symbol' : '1.2-2' : 'it' }}
+                    <span class="cart__original-price"> {{ item.product.originalPrice | currency: 'EUR' : 'symbol' : '1.2-2' : 'it' }}
                     </span>
                   }
                 </div>
               </div>
 
-              <div class="item-actions">
-                <span class="quantity-label">Quantità</span>
-                <div class="quantity-controls">
+              <div class="cart__item-actions">
+                <span class="cart__quantity-label">Quantità</span>
+                <div class="cart__quantity-controls">
                   <button
                     matIconButton
                     type="button"
@@ -58,7 +58,7 @@
                 <button
                   matButton
                   type="button"
-                  class="remove-button"
+                  class="cart__remove-button"
                   (click)="removeProduct(item.product.id)"
                 >
                   <mat-icon>delete</mat-icon>
@@ -70,14 +70,14 @@
         }
       </div>
 
-      <mat-card class="summary">
+      <mat-card class="cart__summary">
         <mat-card-header>
           <mat-card-title>Riepilogo ordine</mat-card-title>
         </mat-card-header>
         <mat-card-content>
           <dl>
             @for (item of cartService.items(); track item.product.id) {
-              <div class="summary-item">
+              <div class="cart__summary-item">
                 <dt> {{ item.product.name }} </dt>
                 <dt> {{ item.quantity }} </dt>
               </div>
@@ -86,21 +86,21 @@
               <dt>Articoli totali</dt>
               <dd>{{ cartService.totalItems() }}</dd>
             </div>
-            <div class="summary-total">
+            <div class="cart__summary-total">
               <dt>Totale provvisorio</dt>
               <dd>
                 {{ cartService.provisionalTotal() | currency: 'EUR' : 'symbol' : '1.2-2' : 'it' }}
               </dd>
             </div>
           </dl>
-          <p class="summary-note">
+          <p class="cart__summary-note">
             Spese di spedizione ed eventuali sconti saranno calcolati al checkout.
           </p>
         </mat-card-content>
       </mat-card>
     </div>
   } @else {
-    <mat-card class="empty-cart">
+    <mat-card class="cart__empty">
       <mat-icon>shopping_cart</mat-icon>
       <h2>Il carrello è vuoto</h2>
       <p>Aggiungi un prodotto dal catalogo per visualizzarlo qui.</p>

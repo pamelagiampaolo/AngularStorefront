@@ -5,21 +5,21 @@
 
   <mat-card-content>
     @if (product().originalPrice) {
-      <span class="sale-badge">In sconto</span>
+      <span class="product-card__sale-badge">In sconto</span>
     }
 
-    <div class="price-row">
+    <div class="product-card__price">
       <strong>{{ product().price | currency: 'EUR' : 'symbol' : '1.2-2' }}</strong>
       @if (product().originalPrice) {
         <del>{{ product().originalPrice | currency: 'EUR' : 'symbol' : '1.2-2' }}</del>
       }
     </div>
 
-    <div class="content-row">
-      <div class="product-info">
+    <div class="product-card__content">
+      <div class="product-card__info">
         <p>{{ product().description }}</p>
       </div>
-      <div class="actions-slot">
+      <div class="product-card__actions">
         <ng-content></ng-content>
       </div>
     </div>

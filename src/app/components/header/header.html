@@ -1,24 +1,24 @@
-<mat-toolbar class="main-header">
+<mat-toolbar class="site-header">
   <button
     matButton
-    class="store-button"
+    class="site-header__button site-header__button--store"
     type="button"
     disabled
     aria-label="Home non ancora disponibile"
   >
-    <span class="material-icons button-icon" aria-hidden="true">store</span>
+    <span class="material-icons site-header__icon" aria-hidden="true">store</span>
   </button>
-  <span class="main-title">MARKETPLACE</span>
+  <span class="site-header__title">MARKETPLACE</span>
 
   <a
     matButton
-    class="cart-button"
+    class="site-header__button site-header__button--cart"
     routerLink="/cart"
-    routerLinkActive="active-link"
+    routerLinkActive="site-header__button--active"
     aria-label="Visualizza il carrello"
   >
     <span
-      class="material-icons button-icon"
+      class="material-icons site-header__icon"
       [matBadge]="cartService.totalItems()"
       [matBadgeHidden]="cartService.totalItems() === 0"
       matBadgeDescription="Numero di prodotti nel carrello"

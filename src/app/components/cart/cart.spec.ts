@@ -55,7 +55,9 @@ describe('Cart', () => {
     cartService.addToCart(product);
     fixture.detectChanges();
 
-    const removeButton = fixture.nativeElement.querySelector('.remove-button') as HTMLButtonElement;
+    const removeButton = fixture.nativeElement.querySelector(
+      '.cart__remove-button',
+    ) as HTMLButtonElement;
     removeButton.click();
     fixture.detectChanges();
 

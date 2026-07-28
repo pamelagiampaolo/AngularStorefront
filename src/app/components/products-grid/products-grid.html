@@ -1,20 +1,20 @@
-<div class="products-container">
-  <mat-form-field appearance="outline" class="search-fiels">
+<div class="product-catalog">
+  <mat-form-field appearance="outline" class="product-catalog__search-field">
     <mat-label>Ricerca</mat-label>
     <input matInput [(ngModel)]="searchTerm" placeholder="Cerca prodotto" />
   </mat-form-field>
 
-  <p class="serarch-preview">Risultati per: {{ searchTerm() }}</p>
+  <p class="product-catalog__search-preview">Risultati per: {{ searchTerm() }}</p>
   @if (debouncedSearchTerm.isLoading()) {
-    <p class="search-status" role="status">Aggiornamento risultati...</p>
+    <p class="product-catalog__search-status" role="status">Aggiornamento risultati...</p>
   }
   <p>Prodotti totali: {{ filteredProducts().length }}</p>
 
-  <div class="products-grid">
+  <div class="product-catalog__grid">
     @for (product of filteredProducts(); track product.id) {
       <app-product-card [product]="product" (addToCart)="addToCart($event)"></app-product-card>
     } @empty {
-      <div class="no-products">
+      <div class="product-catalog__empty">
         <mat-icon>inventory_2</mat-icon>
         <h3>Nessun prodotto corrispondente alla ricerca: "{{ debouncedSearchTerm.value() }}"</h3>
         <p>Controlla più tardi per nuovi prodotti!</p>
